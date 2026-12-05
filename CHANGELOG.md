@@ -8,6 +8,7 @@ This page documents the changes and fixes made in HT's TreeChop Recontinued, in 
 - Fixed outdated mod display name (now "HT's TreeChop Recontinued" in launchers, Mod Menu, Jade/Waila, and in-game)
 - Fixed settings screen labels rendering invisible
 - Fixed toggles staying locked when opened from Mod Menu outside a world
+- Fixed chop indicator not inverting colors against dark backgrounds (same as the vanilla crosshair)
 
 ## 1.0.1
 
