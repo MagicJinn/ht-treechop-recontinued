@@ -72,6 +72,10 @@ public abstract class Client {
     }
 
     public static Permissions getServerPermissions() {
+        // Outside a world (e.g. Mod Menu from the title screen) there is no sync yet.
+        if (Minecraft.getInstance().getConnection() == null) {
+            return ConfigHandler.getServerPermissions();
+        }
         return serverPermissions;
     }
 

@@ -6,6 +6,7 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.network.chat.Component;
+import net.minecraft.util.ARGB;
 
 public class TextWidget extends AbstractWidget {
 
@@ -27,7 +28,7 @@ public class TextWidget extends AbstractWidget {
     }
 
     public void extractWidgetRenderState(GuiGraphicsExtractor gui, int mouseX, int mouseY, float partialTicks, int xOffset) {
-        gui.text(font, getMessage(), getX() + xOffset, getY(), 0xFFFFFF);
+        gui.text(font, getMessage(), getX() + xOffset, getY(), ARGB.white(this.alpha));
     }
 
     @Override
