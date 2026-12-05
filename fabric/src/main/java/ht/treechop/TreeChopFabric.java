@@ -15,7 +15,6 @@ import ht.treechop.common.platform.FabricPlatform;
 import ht.treechop.common.registry.FabricModBlocks;
 import ht.treechop.common.util.AxeAccessor;
 import ht.treechop.compat.TreeChopFabricAPITest;
-import ht.treechop.compat.polymer.TreeChopPolymer;
 import ht.treechop.compat.polymer.TreeChopPolymerClients;
 import ht.treechop.server.FabricServer;
 import ht.treechop.server.commands.ServerCommands;
@@ -72,9 +71,9 @@ public class TreeChopFabric extends TreeChop implements ModInitializer {
 
         // Compat (after registry entries Polymer may mark as server-only)
         TreeChopFabricAPITest.init();
-        // Only touch TreeChopPolymer when Polymer is on the classpath.
+        // Avoid hard refs so Knot/LibJF never load Polymer classes when absent.
         if (TreeChopPolymerClients.isPolymerLoaded())
-            TreeChopPolymer.init();
+            TreeChopPolymerClients.initPolymer();
 
         CommandRegistrationCallback.EVENT.register(((dispatcher, registryAccess, environment) -> {
             ServerCommands.register(dispatcher);

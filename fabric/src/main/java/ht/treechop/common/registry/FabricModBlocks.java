@@ -2,7 +2,6 @@ package ht.treechop.common.registry;
 
 import ht.treechop.TreeChop;
 import ht.treechop.common.block.FabricChoppedLogBlock;
-import ht.treechop.common.block.PolymerFabricChoppedLogBlock;
 import ht.treechop.compat.polymer.TreeChopPolymerClients;
 import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder;
 import net.minecraft.core.registries.Registries;
@@ -34,8 +33,11 @@ public class FabricModBlocks {
                 .sound(SoundType.WOOD)
                 .ignitedByLava();
 
-        if (TreeChopPolymerClients.isPolymerLoaded())
-            return new PolymerFabricChoppedLogBlock(properties);
+        if (TreeChopPolymerClients.isPolymerLoaded()) {
+            Block polymer = TreeChopPolymerClients.createChoppedLogBlock(properties);
+            if (polymer != null)
+                return polymer;
+        }
 
         return new FabricChoppedLogBlock(properties);
     }
