@@ -51,11 +51,11 @@
   "treechop.subtitles.block_chopped": "Bloco cortado",
   "treechop.waila.x_out_of_y_chops": "%d/%d cortes",
   "treechop.waila.chopped_x": "%s cortado",
-  "config.waila.plugin_treechop": "HT's treechop",
-  "config.waila.plugin_treechop.plugin": "HT's treechop",
+  "config.waila.plugin_treechop": "HT's TreeChop Continuado",
+  "config.waila.plugin_treechop.plugin": "HT's TreeChop Continuado",
   "config.waila.plugin_treechop.show_num_chops_remaining": "Contagem de cortes",
   "config.waila.plugin_treechop.show_tree_block_counts": "Contagem de blocos",
-  "config.jade.plugin_treechop.plugin": "HT's treechop",
+  "config.jade.plugin_treechop.plugin": "HT's TreeChop Continuado",
   "config.jade.plugin_treechop.show_num_chops_remaining": "Contagem de cortes",
   "config.jade.plugin_treechop.show_tree_block_counts": "Contagem de blocos"
 }

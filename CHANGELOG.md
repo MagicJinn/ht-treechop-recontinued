@@ -5,6 +5,7 @@ This page documents the changes and fixes made in HT's TreeChop Recontinued, in 
 ## 1.0.2
 
 - Fixed crash on startup when Polymer is not installed (LibJF could still load Polymer-only classes)
+- Fixed outdated mod display name (now "HT's TreeChop Recontinued" in launchers, Mod Menu, Jade/Waila, and in-game)
 
 ## 1.0.1
 

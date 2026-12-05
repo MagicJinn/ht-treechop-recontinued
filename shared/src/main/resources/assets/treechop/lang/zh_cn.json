@@ -51,11 +51,11 @@
   "treechop.subtitles.block_chopped": "Block chopped",
   "treechop.waila.x_out_of_y_chops": "%d/%d 次",
   "treechop.waila.chopped_x": "Chopped %s",
-  "config.waila.plugin_treechop": "HT 的砍树",
-  "config.waila.plugin_treechop.plugin": "HT 的砍树",
+  "config.waila.plugin_treechop": "HT 的砍树续更",
+  "config.waila.plugin_treechop.plugin": "HT 的砍树续更",
   "config.waila.plugin_treechop.show_num_chops_remaining": "砍伐次数",
   "config.waila.plugin_treechop.show_tree_block_counts": "方块数量",
-  "config.jade.plugin_treechop.plugin": "HT 的砍树",
+  "config.jade.plugin_treechop.plugin": "HT 的砍树续更",
   "config.jade.plugin_treechop.show_num_chops_remaining": "砍伐次数",
   "config.jade.plugin_treechop.show_tree_block_counts": "方块数量"
 }

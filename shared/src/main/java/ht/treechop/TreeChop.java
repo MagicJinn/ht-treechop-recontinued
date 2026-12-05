@@ -17,7 +17,7 @@ import org.apache.logging.log4j.Logger;
 
 public abstract class TreeChop {
     public static final String MOD_ID = "treechop";
-    public static final String MOD_NAME = "HT's TreeChop";
+    public static final String MOD_NAME = "HT's TreeChop Recontinued";
     public static final Logger LOGGER = LogManager.getLogger(MOD_ID);
     public static Platform platform;
     public static TreeChopInternalAPI api;

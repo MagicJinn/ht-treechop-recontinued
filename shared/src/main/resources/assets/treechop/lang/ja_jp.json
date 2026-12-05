@@ -51,11 +51,11 @@
   "treechop.subtitles.block_chopped": "ブロックを伐採した",
   "treechop.waila.x_out_of_y_chops": "伐採の進行：%d/%d",
   "treechop.waila.chopped_x": "%s を伐採済み",
-  "config.waila.plugin_treechop": "HT's TreeChop",
-  "config.waila.plugin_treechop.plugin": "HT's TreeChop",
+  "config.waila.plugin_treechop": "HT's TreeChop Recontinued",
+  "config.waila.plugin_treechop.plugin": "HT's TreeChop Recontinued",
   "config.waila.plugin_treechop.show_num_chops_remaining": "伐採回数",
   "config.waila.plugin_treechop.show_tree_block_counts": "ブロック数",
-  "config.jade.plugin_treechop.plugin": "HT's TreeChop",
+  "config.jade.plugin_treechop.plugin": "HT's TreeChop Recontinued",
   "config.jade.plugin_treechop.show_num_chops_remaining": "伐採回数",
   "config.jade.plugin_treechop.show_tree_block_counts": "ブロック数"
 }

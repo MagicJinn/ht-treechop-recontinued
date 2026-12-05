@@ -58,7 +58,7 @@ Want to make your mod compatible with TreeChop? See the [wiki](https://github.co
 
 ### 1. How do I turn off chopping?
 
-Press `n` to open TreeChop's in-game settings, then toggle off the "chopping" setting. A key can also be bound to toggle chopping without opening the settings screen; go to Options > Controls and find the section labeled "HT's TreeChop".
+Press `n` to open TreeChop's in-game settings, then toggle off the "chopping" setting. A key can also be bound to toggle chopping without opening the settings screen; go to Options > Controls and find the section labeled "HT's TreeChop Recontinued".
 
 ### 2. How do I keep chopping off and only turn it on while sneaking?
 
