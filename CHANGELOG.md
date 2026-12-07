@@ -2,6 +2,10 @@
 
 This page documents the changes and fixes made in HT's TreeChop Recontinued, in reverse chronological order.
 
+## 1.0.3
+
+- Actually fix chop indicator not inverting colors (forgot to commit this)
+
 ## 1.0.2
 
 - Fixed crash on startup when Polymer is not installed (LibJF could still load Polymer-only classes)
