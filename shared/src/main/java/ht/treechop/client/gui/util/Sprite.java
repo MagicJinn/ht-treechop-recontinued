@@ -1,5 +1,6 @@
 package ht.treechop.client.gui.util;
 
+import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import ht.treechop.TreeChop;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.renderer.RenderPipelines;
@@ -40,20 +41,21 @@ public enum Sprite {
     }
 
     public void blit(GuiGraphicsExtractor gui, int x, int y, float alpha) {
-        blit(gui, x, y, width, height, alpha, false);
+        blit(gui, RenderPipelines.GUI_TEXTURED, x, y, width, height, alpha, false);
     }
 
+    /** HUD chop indicator. Uses the same invert blend as the vanilla crosshair. */
     public void blitMirror(GuiGraphicsExtractor gui, int x, int y, float alpha, float scale, boolean mirror) {
-        blit(gui, x, y, (int) (width * scale), (int) (height * scale), alpha, mirror);
+        blit(gui, RenderPipelines.CROSSHAIR, x, y, (int) (width * scale), (int) (height * scale), alpha, mirror);
     }
 
-    public void blit(GuiGraphicsExtractor gui, int x, int y, int drawWidth, int drawHeight, float alpha,
-            boolean mirror) {
+    public void blit(GuiGraphicsExtractor gui, RenderPipeline pipeline, int x, int y, int drawWidth,
+            int drawHeight, float alpha, boolean mirror) {
         float u = mirror ? this.u + this.width : this.u;
         int regionWidth = mirror ? -this.width : this.width;
         int color = ARGB.white(alpha);
         gui.blit(
-                RenderPipelines.GUI_TEXTURED,
+                pipeline,
                 TEXTURE_PATH,
                 x,
                 y,
