@@ -2,6 +2,10 @@
 
 This page documents the changes and fixes made in HT's TreeChop Recontinued, in reverse chronological order.
 
+## 1.0.4
+
+- Fixed chopping indicator (and other client settings toggles) resetting after restart
+
 ## 1.0.3
 
 - Actually fix chop indicator not inverting colors (forgot to commit this)

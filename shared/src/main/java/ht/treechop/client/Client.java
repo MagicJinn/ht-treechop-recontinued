@@ -52,6 +52,7 @@ public abstract class Client {
 
     public static void setChoppingIndicatorVisibility(boolean showChoppingIndicator) {
         ConfigHandler.CLIENT.showChoppingIndicators.set(showChoppingIndicator);
+        ConfigHandler.CLIENT_SPEC.save();
     }
 
     public static boolean isChoppingIndicatorEnabled() {

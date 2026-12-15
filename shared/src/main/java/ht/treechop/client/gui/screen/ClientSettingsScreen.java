@@ -177,7 +177,12 @@ public class ClientSettingsScreen extends Screen {
                 new LabeledGui(font,
                         Component.translatable("treechop.gui.settings.label.feedback_messages"),
                         new ToggleGui(
-                                () -> ConfigHandler.CLIENT.showFeedbackMessages.set(!ConfigHandler.CLIENT.showFeedbackMessages.get()),
+                                                        () -> {
+                                                                ConfigHandler.CLIENT.showFeedbackMessages.set(
+                                                                                !ConfigHandler.CLIENT.showFeedbackMessages
+                                                                                                .get());
+                                                                ConfigHandler.CLIENT_SPEC.save();
+                                                        },
                                 () -> ToggleWidget.State.of(ConfigHandler.CLIENT.showFeedbackMessages.get(), true),
                                 () -> Component.translatable("treechop.gui.settings.tooltip.feedback_messages"
                                         + (ConfigHandler.CLIENT.showFeedbackMessages.get() ? ".on" : ".off"))
@@ -189,7 +194,12 @@ public class ClientSettingsScreen extends Screen {
                 new LabeledGui(font,
                         Component.translatable("treechop.gui.settings.label.tooltips"),
                         new ToggleGui(
-                                () -> ConfigHandler.CLIENT.showTooltips.set(!ConfigHandler.CLIENT.showTooltips.get()),
+                                                        () -> {
+                                                                ConfigHandler.CLIENT.showTooltips
+                                                                                .set(!ConfigHandler.CLIENT.showTooltips
+                                                                                                .get());
+                                                                ConfigHandler.CLIENT_SPEC.save();
+                                                        },
                                 () -> ToggleWidget.State.of(
                                         ConfigHandler.CLIENT.showTooltips.get(),
                                         true
