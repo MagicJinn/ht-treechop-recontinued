@@ -1,0 +1,66 @@
+name: Publish
+
+on:
+  release:
+    types: [published]
+
+jobs:
+  publish:
+    if: ${{ !github.event.release.draft && !github.event.release.prerelease && !startsWith(github.event.release.tag_name, 'nightly') }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "25"
+          cache: gradle
+
+      - name: Make Gradle wrapper executable
+        run: chmod +x gradlew
+
+      - name: Build
+        run: ./gradlew build -x :tuber:test --no-daemon
+
+      - name: Publish Fabric
+        uses: Kira-NT/mc-publish@v3.3
+        with:
+          modrinth-id: jE06yphQ
+          modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
+          curseforge-id: 1765349
+          curseforge-token: ${{ secrets.CURSEFORGE_TOKEN }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          name: ${{ github.event.release.name }} (Fabric)
+          version: ${{ github.event.release.tag_name }}-fabric
+          version-type: release
+          changelog: ${{ github.event.release.body }}
+          loaders: fabric
+          files: fabric/build/libs/!(*-@(dev|sources|javadoc)).jar
+          dependencies: |
+            fabric-api(required){modrinth:P7dR8mSH}{curseforge:306612}
+            forgeconfigapiport(required){modrinth:ohNO6lps}{curseforge:547434}
+            jade(optional){modrinth:nvQzSEkH}{curseforge:324717}
+            modmenu(optional){modrinth:mOgUt4GM}{curseforge:308702}
+            polymer-bundled(optional){modrinth:xGdtZczs}{curseforge:551890}
+
+      - name: Publish NeoForge
+        uses: Kira-NT/mc-publish@v3.3
+        with:
+          modrinth-id: jE06yphQ
+          modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
+          curseforge-id: 1765349
+          curseforge-token: ${{ secrets.CURSEFORGE_TOKEN }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          name: ${{ github.event.release.name }} (NeoForge)
+          version: ${{ github.event.release.tag_name }}-neoforge
+          version-type: release
+          changelog: ${{ github.event.release.body }}
+          loaders: neoforge
+          files: neoforge/build/libs/!(*-@(dev|sources|javadoc)).jar
+          dependencies: |
+            jade(optional){modrinth:nvQzSEkH}{curseforge:324717}
