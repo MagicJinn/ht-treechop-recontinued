@@ -1,5 +1,5 @@
 plugins {
-    id "net.fabricmc.fabric-loom" version "1.18-SNAPSHOT" apply false
+    id "net.fabricmc.fabric-loom" version "1.20.2" apply false
     id "org.spongepowered.gradle.vanilla" version "0.3.2" apply false
     id "org.spongepowered.mixin" version "0.7-SNAPSHOT" apply false
 }
@@ -14,6 +14,7 @@ subprojects {
 
     repositories {
         mavenCentral()
+        maven { url = "https://libraries.minecraft.net" }
         maven { url "https://www.cursemaven.com" }
         maven { url = rootProject.file("publishing") }
         maven { url = "https://api.modrinth.com/maven" }

@@ -30,7 +30,7 @@ public class ToggleWidget extends AbstractWidget {
     }
 
     @Override
-    protected void extractWidgetRenderState(GuiGraphicsExtractor gui, int mouseX, int mouseY, float partialTicks) {
+    protected void extractWidgetRenderState(GuiGraphicsExtractor gui) {
         this.active = !stateSupplier.get().isLocked;
 
         final EnumMap<State, Sprite> spriteForState = new EnumMap<State, Sprite>(Stream.of(
@@ -48,7 +48,7 @@ public class ToggleWidget extends AbstractWidget {
         ).collect(Collectors.toMap(Pair::getLeft, Pair::getRight)));
 
         State state = stateSupplier.get();
-        Sprite sprite = isHoveredOrFocused() ? spriteForHoveredState.get(state) : spriteForState.get(state);
+        Sprite sprite = isHighlighted() ? spriteForHoveredState.get(state) : spriteForState.get(state);
         sprite.blit(gui, getX(), getY(), this.alpha);
     }
 

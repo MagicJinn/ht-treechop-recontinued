@@ -41,7 +41,7 @@ public class RowsGui extends NestedGui {
     }
 
     @Override
-    protected void extractWidgetRenderState(GuiGraphicsExtractor gui, int mouseX, int mouseY, float partialTicks) {
+    protected void extractWidgetRenderState(GuiGraphicsExtractor gui) {
         int rowLeft = getBox().getLeft();
         int rowTop = getBox().getTop();
         int rowWidth = getBox().getWidth();
@@ -49,7 +49,7 @@ public class RowsGui extends NestedGui {
         for (NestedGui row : rows) {
             int rowHeight = row.getMinimumHeight();
             row.setBox(rowLeft, rowTop, rowWidth, rowHeight);
-            row.extractRenderState(gui, mouseX, mouseY, partialTicks);
+            row.extractRenderState(gui);
             rowTop += rowHeight + rowSeparation;
         }
     }

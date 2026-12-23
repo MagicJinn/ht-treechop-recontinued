@@ -43,7 +43,7 @@ public class EmptyGui extends NestedGui {
     }
 
     @Override
-    protected void extractWidgetRenderState(GuiGraphicsExtractor poseStack, int mouseX, int mouseY, float partialTicks) {
+    protected void extractWidgetRenderState(GuiGraphicsExtractor poseStack) {
     }
 
     public void setColumnWidths(int biggestLeftColumnWidth, int biggestRightColumnWidth) {

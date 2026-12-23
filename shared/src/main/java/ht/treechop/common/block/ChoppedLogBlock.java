@@ -12,7 +12,7 @@ import ht.treechop.common.util.FaceShape;
 import ht.treechop.server.Server;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
@@ -274,7 +274,7 @@ public abstract class ChoppedLogBlock extends BlockImitator implements IChoppabl
 
     @SuppressWarnings("deprecation")
     public FluidState getFluidState(BlockState blockState) {
-        return blockState.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(blockState);
+        return blockState.getValue(WATERLOGGED) ? Fluids.WATER.getSource() : super.getFluidState(blockState);
     }
 
     @SuppressWarnings("deprecation")
@@ -422,7 +422,7 @@ public abstract class ChoppedLogBlock extends BlockImitator implements IChoppabl
 
         @Nonnull
         @Override
-        public CompoundTag getUpdateTag(HolderLookup.Provider lookup) {
+        public CompoundTag getUpdateTag(HolderGetter.Provider lookup) {
             return saveWithoutMetadata(lookup);
         }
 

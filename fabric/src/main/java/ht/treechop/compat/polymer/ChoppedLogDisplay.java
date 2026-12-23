@@ -83,7 +83,7 @@ public class ChoppedLogDisplay extends ElementHolder {
     }
 
     private void apply(BlockState original, ChoppedLogShape shape, int radius, Level level, BlockPos pos) {
-        radius = Mth.clamp(radius, 1, 8);
+        radius = Math.clamp(radius, 1, 8);
         BlockState shown = ChopUtil.getStrippedState(level, pos, original, original);
         int key = System.identityHashCode(shown.getBlock()) * 31 + radius + Block.getId(shown)
                 + 31 * shape.ordinal();

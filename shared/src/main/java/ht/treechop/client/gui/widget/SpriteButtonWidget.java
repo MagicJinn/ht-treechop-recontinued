@@ -28,8 +28,8 @@ public class SpriteButtonWidget extends AbstractWidget {
 
     @SuppressWarnings("NullableProblems")
     @Override
-    protected void extractWidgetRenderState(GuiGraphicsExtractor gui, int mouseX, int mouseY, float partialTicks) {
-        Sprite sprite = isHoveredOrFocused() ? highlightedSprite : this.sprite;
+    protected void extractWidgetRenderState(GuiGraphicsExtractor gui) {
+        Sprite sprite = isHighlighted() ? highlightedSprite : this.sprite;
         sprite.blit(gui, getX(), getY(), this.alpha);
     }
 

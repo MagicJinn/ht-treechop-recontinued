@@ -51,7 +51,7 @@ public class ExclusiveButtonsGui extends NestedGui {
     }
 
     @Override
-    protected void extractWidgetRenderState(GuiGraphicsExtractor gui, int mouseX, int mouseY, float partialTicks) {
+    protected void extractWidgetRenderState(GuiGraphicsExtractor gui) {
         int x = getBox().getLeft();
         int y = getBox().getTop();
 
@@ -61,14 +61,16 @@ public class ExclusiveButtonsGui extends NestedGui {
         for (AbstractWidget widget : widgets) {
             widget.setX(maxX);
             widget.setY(y);
-            widget.extractRenderState(gui, mouseX, mouseY, partialTicks);
+            widget.extractRenderState(gui);
 
             maxX = Math.max(maxX, maxX + widget.getWidth());
             maxY = Math.max(maxY, y + widget.getHeight());
         }
 
+        int mouseX = gui.mouseX();
+        int mouseY = gui.mouseY();
         isHovered = mouseX >= x && mouseY >= y && mouseX < maxX && mouseY < maxY;
-        if (isHoveredOrFocused()) {
+        if (isHighlighted()) {
             GUIUtil.showTooltip(mouseX, mouseY, tooltipSupplier.get());
         }
     }

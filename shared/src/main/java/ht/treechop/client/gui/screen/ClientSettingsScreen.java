@@ -78,7 +78,7 @@ public class ClientSettingsScreen extends Screen {
         placeOptionsList();
 
         final int doneButtonWidth = 200;
-        doneButton = addRenderableWidget(new Button.Builder(Component.translatable("gui.done"), button -> onClose())
+        doneButton = addRenderableWidget(Button.builder(Component.translatable("gui.done"), button -> onClose())
                         .bounds((width - doneButtonWidth) / 2,
                                 getDoneButtonTop(),
                                 doneButtonWidth,
@@ -257,7 +257,7 @@ public class ClientSettingsScreen extends Screen {
 
     @SuppressWarnings("NullableProblems")
     @Override
-    public void extractRenderState(GuiGraphicsExtractor gui, int mouseX, int mouseY, float partialTicks) {
+    public void extractRenderState(GuiGraphicsExtractor gui) {
         if (needToRebuild) {
             clearWidgets();
             rebuild();
@@ -266,7 +266,7 @@ public class ClientSettingsScreen extends Screen {
 
         doneButton.setY(getDoneButtonTop());
 
-        super.extractRenderState(gui, mouseX, mouseY, partialTicks);
+        super.extractRenderState(gui);
         // TODO: check out ClientSettingsScreen.func_243293_a for draw reordering; might be important for tooltips
 
         if (ConfigHandler.CLIENT.showTooltips.get()) {

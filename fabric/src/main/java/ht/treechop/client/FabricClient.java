@@ -16,7 +16,12 @@ import net.fabricmc.fabric.api.client.model.loading.v1.ModelLoadingPlugin;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.loader.api.FabricLoader;
-import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
+import ht.treechop.common.block.FabricChoppedLogBlock;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
+import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.core.Registry;
+import net.minecraft.core.WritableRegistry;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 
 @Environment(EnvType.CLIENT)
@@ -31,7 +36,15 @@ public class FabricClient extends Client implements ClientModInitializer {
             TreeChop.LOGGER.info("Sodium detected! Using alternative block renderer.");
             ConfigHandler.removeBarkOnInteriorLogs.override(false);
             ModelLoadingPlugin.register(new ChoppedLogModelLoadingPlugin(HiddenChoppedLogBakedModel::new));
-            BlockEntityRenderers.register(FabricModBlocks.CHOPPED_LOG_ENTITY, FabricChoppedLogEntityRenderer::new);
+            @SuppressWarnings("unchecked")
+            WritableRegistry<BlockEntityRendererProvider<?, ?>> blockEntityRenderers =
+                    (WritableRegistry<BlockEntityRendererProvider<?, ?>>) BuiltInClientRegistries.BLOCK_ENTITY_RENDERER;
+            Registry.register(
+                    blockEntityRenderers,
+                    BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(FabricModBlocks.CHOPPED_LOG_ENTITY),
+                    (BlockEntityRendererProvider<FabricChoppedLogBlock.MyEntity, FabricChoppedLogEntityRenderer.ChoppedLogRenderState>)
+                            FabricChoppedLogEntityRenderer::new
+            );
         } else {
             ModelLoadingPlugin.register(new ChoppedLogModelLoadingPlugin(FabricChoppedLogBakedModel::new));
             // Chunk layer is carried on each BakedQuad.MaterialInfo. BlockRenderLayerMap is

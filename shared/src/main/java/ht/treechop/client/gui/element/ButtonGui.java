@@ -26,10 +26,10 @@ public class ButtonGui extends NestedGui {
     }
 
     @Override
-    protected void extractWidgetRenderState(GuiGraphicsExtractor gui, int mouseX, int mouseY, float partialTicks) {
+    protected void extractWidgetRenderState(GuiGraphicsExtractor gui) {
         this.widget.setX(getBox().getCenterX() - this.widget.getWidth() / 2);
         this.widget.setY(getBox().getCenterY() - this.widget.getHeight() / 2);
-        this.widget.extractRenderState(gui, mouseX, mouseY, partialTicks);
+        this.widget.extractRenderState(gui);
     }
 
     @Override

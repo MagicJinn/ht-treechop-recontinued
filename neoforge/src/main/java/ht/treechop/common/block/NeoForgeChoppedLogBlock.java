@@ -10,7 +10,10 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Explosion;
 import net.minecraft.world.level.LevelReader;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
+
+import java.util.Optional;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.model.data.ModelData;
@@ -76,18 +79,18 @@ public class NeoForgeChoppedLogBlock extends ChoppedLogBlock {
     }
 
     @Override
-    public int getFlammability(BlockState state, BlockGetter level, BlockPos pos, Direction face) {
-        return getImitatedBlockState(level, pos).getFlammability(level, pos, face);
-    }
-
-    @Override
     public boolean isFlammable(BlockState state, BlockGetter level, BlockPos pos, Direction face) {
         return getImitatedBlockState(level, pos).isFlammable(level, pos, face);
     }
 
     @Override
-    public int getFireSpreadSpeed(BlockState state, BlockGetter level, BlockPos pos, Direction face) {
-        return getImitatedBlockState(level, pos).getFireSpreadSpeed(level, pos, face);
+    public int getIgniteOdds(BlockState state, BlockGetter level, BlockPos pos, Direction face) {
+        return getImitatedBlockState(level, pos).getIgniteOdds(level, pos, face);
+    }
+
+    @Override
+    public int getBurnOdds(BlockState state, BlockGetter level, BlockPos pos, Direction face) {
+        return getImitatedBlockState(level, pos).getBurnOdds(level, pos, face);
     }
 
     @Override
@@ -96,8 +99,8 @@ public class NeoForgeChoppedLogBlock extends ChoppedLogBlock {
     }
 
     @Override
-    public SoundType getSoundType(BlockState state, LevelReader level, BlockPos pos, @Nullable Entity entity) {
-        return getImitatedBlockState(level, pos).getSoundType(level, pos, entity);
+    public Optional<ResourceKey<BlockSoundSet>> getSounds(BlockState state, LevelReader level, BlockPos pos, @Nullable Entity entity) {
+        return getImitatedBlockState(level, pos).getSounds();
     }
 
     @Override

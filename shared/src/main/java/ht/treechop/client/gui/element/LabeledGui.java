@@ -55,13 +55,13 @@ public class LabeledGui extends NestedGui {
     }
 
     @Override
-    protected void extractWidgetRenderState(GuiGraphicsExtractor gui, int mouseX, int mouseY, float partialTicks) {
+    protected void extractWidgetRenderState(GuiGraphicsExtractor gui) {
         int center = getBox().getCenterX() + (leftColumnWidth - rightcolumnWidth) / 2;
         this.label.setX(center - COLUMN_PADDING + (rightAlignLabels ? 0 : -leftColumnWidth));
         this.label.setY(getBox().getCenterY() - 3);
-        this.label.extractRenderState(gui, mouseX, mouseY, partialTicks);
+        this.label.extractRenderState(gui);
         this.gui.setBox(center + COLUMN_PADDING, getBox().getTop(), rightcolumnWidth, getBox().getHeight());
-        this.gui.extractRenderState(gui, mouseX, mouseY, partialTicks);
+        this.gui.extractRenderState(gui);
     }
 
     public void setColumnWidths(int biggestLeftColumnWidth, int biggestRightColumnWidth) {

@@ -1,7 +1,8 @@
 package ht.treechop;
 
-import fuzs.forgeconfigapiport.fabric.api.v5.ConfigRegistry;
-import fuzs.forgeconfigapiport.fabric.api.v5.ModConfigEvents;
+import fuzs.forgeconfigapiport.fabric.api.v6.ConfigRegistry;
+import fuzs.forgeconfigapiport.fabric.api.v6.ModConfigEvents;
+import fuzs.forgeconfigapiport.fabric.fml.config.ModConfig;
 import ht.treechop.api.ITreeChopAPIProvider;
 import ht.treechop.common.FabricCommon;
 import ht.treechop.common.config.ConfigHandler;
@@ -28,8 +29,6 @@ import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.neoforged.fml.config.ModConfig;
-
 public class TreeChopFabric extends TreeChop implements ModInitializer {
 
     @Override
@@ -44,7 +43,7 @@ public class TreeChopFabric extends TreeChop implements ModInitializer {
 
         // Config
         ModConfigEvents.reloading(TreeChop.MOD_ID).register(TreeChopFabric::onReload);
-        ConfigRegistry.INSTANCE.register(TreeChop.MOD_ID, ModConfig.Type.COMMON, ConfigHandler.COMMON_SPEC);
+        ConfigRegistry.INSTANCE.register(TreeChop.MOD_ID, ModConfig.Type.LOCAL, ConfigHandler.COMMON_SPEC);
         ConfigRegistry.INSTANCE.register(TreeChop.MOD_ID, ModConfig.Type.CLIENT, ConfigHandler.CLIENT_SPEC);
 
         Registry.register(BuiltInRegistries.BLOCK, FabricModBlocks.CHOPPED_LOG_KEY, FabricModBlocks.CHOPPED_LOG);

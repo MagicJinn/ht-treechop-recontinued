@@ -4,12 +4,10 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import ht.treechop.TreeChop;
 import net.minecraft.resources.Identifier;
-import net.minecraft.util.context.ContextKey;
 import net.minecraft.world.level.storage.loot.IntRangePredicate;
 import net.minecraft.world.level.storage.loot.LootContext;
+import net.minecraft.world.level.storage.loot.ValidationContext;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
-
-import java.util.Set;
 
 public record CountBlockChopsLootItemCondition(IntRangePredicate range) implements LootItemCondition {
     public static final Identifier ID = TreeChop.resource("count_block_chops");
@@ -27,8 +25,13 @@ public record CountBlockChopsLootItemCondition(IntRangePredicate range) implemen
     }
 
     @Override
-    public Set<ContextKey<?>> getReferencedContextParams() {
-        return Set.of(TreeChopLootContextParams.BLOCK_CHOP_COUNT);
+    public Boolean constantValue(LootItemCondition.ConstantConditionEvaluationContext context) {
+        return null;
+    }
+
+    @Override
+    public void validate(ValidationContext context) {
+        this.range.validate(context);
     }
 
     @Override

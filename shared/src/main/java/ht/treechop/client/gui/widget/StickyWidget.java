@@ -6,7 +6,7 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
@@ -36,17 +36,17 @@ public class StickyWidget extends AbstractWidget {
     }
 
     @Override
-    protected void extractWidgetRenderState(GuiGraphicsExtractor gui, int mouseX, int mouseY, float partialTicks) {
+    protected void extractWidgetRenderState(GuiGraphicsExtractor gui) {
         this.active = stateSupplier.get() == State.Up;
         this.height = Math.min(this.height, GUIUtil.BUTTON_HEIGHT);
 
         Minecraft minecraft = Minecraft.getInstance();
 
         if (stateSupplier.get() != State.Locked) {
-            int i = this.getYImage(this.isHoveredOrFocused());
+            int i = this.getYImage(this.isHighlighted());
             int color = ARGB.white(this.alpha);
-            gui.blit(RenderPipelines.GUI_TEXTURED, WIDGETS_LOCATION, getX(), getY(), 0, 46 + i * 20, this.width / 2, this.height, 256, 256, color);
-            gui.blit(RenderPipelines.GUI_TEXTURED, WIDGETS_LOCATION, getX() + this.width / 2, getY(), 200 - this.width / 2, 46 + i * 20, this.width / 2, this.height, 256, 256, color);
+            gui.blit(GuiPipeline.TEXTURED, WIDGETS_LOCATION, getX(), getY(), 0, 46 + i * 20, this.width / 2, this.height, 256, 256, color);
+            gui.blit(GuiPipeline.TEXTURED, WIDGETS_LOCATION, getX() + this.width / 2, getY(), 200 - this.width / 2, 46 + i * 20, this.width / 2, this.height, 256, 256, color);
         }
 
         gui.centeredText(minecraft.font, this.getMessage(), getX() + this.width / 2, getY() + (this.height - 8) / 2, ARGB.color(this.alpha, getFGColor()));

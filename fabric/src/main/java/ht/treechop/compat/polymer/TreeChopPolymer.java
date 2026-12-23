@@ -18,6 +18,7 @@ import ht.treechop.common.loot.CountBlockChopsLootItemCondition;
 import ht.treechop.common.loot.TreeFelledLootItemCondition;
 import ht.treechop.common.registry.FabricModBlocks;
 import ht.treechop.server.FabricServer;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.networking.v1.context.PacketContext;
 import net.minecraft.core.BlockPos;
@@ -26,6 +27,7 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.protocol.game.ClientboundLevelParticlesPacket;
 import net.minecraft.network.protocol.game.ClientboundSoundPacket;
 import net.minecraft.network.protocol.game.ServerboundPlayerActionPacket;
@@ -37,7 +39,10 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
+
+import java.util.Optional;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
@@ -246,15 +251,28 @@ public final class TreeChopPolymer {
     }
 
     /**
-     * Silences client-predicted hits for the Polymer empty stand-in's SoundType.
+     * Silences client-predicted hits for the Polymer empty stand-in's block sound set.
      */
     private static void muteStandInSounds(@Nullable BlockState standIn) {
         if (standIn == null)
             return;
 
-        SoundType soundType = standIn.getSoundType();
-        SoundPatcher.convertIntoServerSound(soundType.getHitSound());
-        SoundPatcher.convertIntoServerSound(soundType.getBreakSound());
+        Optional<ResourceKey<BlockSoundSet>> soundKey = standIn.getSounds();
+        if (soundKey.isEmpty())
+            return;
+
+        ResourceKey<BlockSoundSet> key = soundKey.get();
+        ServerLifecycleEvents.SERVER_STARTED.register(server -> {
+            try {
+                muteBlockSoundSet(server.registryAccess().lookupOrThrow(Registries.BLOCK_SOUND_SET).getOrThrow(key).value());
+            } catch (Exception ignored) {
+            }
+        });
+    }
+
+    private static void muteBlockSoundSet(BlockSoundSet soundSet) {
+        soundSet.hitSound().ifPresent(hit -> SoundPatcher.convertIntoServerSound(hit.value()));
+        soundSet.breakSound().ifPresent(br -> SoundPatcher.convertIntoServerSound(br.value()));
     }
 
     public static BlockState emptyStandIn(boolean waterlogged) {
@@ -290,16 +308,18 @@ public final class TreeChopPolymer {
         if (!(player.level() instanceof ServerLevel level))
             return;
 
-        SoundType soundType = fxState.getSoundType();
-        Holder<SoundEvent> sound = BuiltInRegistries.SOUND_EVENT.wrapAsHolder(soundType.getHitSound());
+        BlockSoundSet soundSet = fxState.getSounds(level);
+        Holder<SoundEvent> sound = soundSet.hitSound().orElse(null);
+        if (sound == null)
+            return;
         player.connection.send(new ClientboundSoundPacket(
                 sound,
                 SoundSource.BLOCKS,
                 pos.getX() + 0.5,
                 pos.getY() + 0.5,
                 pos.getZ() + 0.5,
-                (soundType.getVolume() + 1f) / 16f,
-                soundType.getPitch() * 0.5f,
+                (soundSet.volume() + 1f) / 16f,
+                soundSet.pitch() * 0.5f,
                 level.getRandom().nextLong()));
     }
 

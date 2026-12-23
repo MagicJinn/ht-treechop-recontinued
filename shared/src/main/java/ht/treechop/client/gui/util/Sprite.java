@@ -1,9 +1,8 @@
 package ht.treechop.client.gui.util;
 
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import ht.treechop.TreeChop;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
 
@@ -41,15 +40,15 @@ public enum Sprite {
     }
 
     public void blit(GuiGraphicsExtractor gui, int x, int y, float alpha) {
-        blit(gui, RenderPipelines.GUI_TEXTURED, x, y, width, height, alpha, false);
+        blit(gui, GuiPipeline.TEXTURED, x, y, width, height, alpha, false);
     }
 
     /** HUD chop indicator. Uses the same invert blend as the vanilla crosshair. */
     public void blitMirror(GuiGraphicsExtractor gui, int x, int y, float alpha, float scale, boolean mirror) {
-        blit(gui, RenderPipelines.CROSSHAIR, x, y, (int) (width * scale), (int) (height * scale), alpha, mirror);
+        blit(gui, GuiPipeline.CROSSHAIR, x, y, (int) (width * scale), (int) (height * scale), alpha, mirror);
     }
 
-    public void blit(GuiGraphicsExtractor gui, RenderPipeline pipeline, int x, int y, int drawWidth,
+    public void blit(GuiGraphicsExtractor gui, GuiPipeline pipeline, int x, int y, int drawWidth,
             int drawHeight, float alpha, boolean mirror) {
         float u = mirror ? this.u + this.width : this.u;
         int regionWidth = mirror ? -this.width : this.width;

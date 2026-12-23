@@ -17,17 +17,17 @@ public class TextWidget extends AbstractWidget {
         this.font = font;
     }
 
-    public void extractWidgetRenderState(GuiGraphicsExtractor gui, int mouseX, int mouseY, float partialTicks, boolean rightAligned) {
-        extractWidgetRenderState(gui, mouseX, mouseY, partialTicks, rightAligned ? -font.width(getMessage()) : 0);
+    public void extractWidgetRenderState(GuiGraphicsExtractor gui, boolean rightAligned) {
+        render(gui, rightAligned ? -font.width(getMessage()) : 0);
     }
 
     @SuppressWarnings("NullableProblems")
     @Override
-    protected void extractWidgetRenderState(GuiGraphicsExtractor gui, int mouseX, int mouseY, float partialTicks) {
-        extractWidgetRenderState(gui, mouseX, mouseY, partialTicks, 0);
+    protected void extractWidgetRenderState(GuiGraphicsExtractor gui) {
+        render(gui, 0);
     }
 
-    public void extractWidgetRenderState(GuiGraphicsExtractor gui, int mouseX, int mouseY, float partialTicks, int xOffset) {
+    public void render(GuiGraphicsExtractor gui, int xOffset) {
         gui.text(font, getMessage(), getX() + xOffset, getY(), ARGB.white(this.alpha));
     }
 

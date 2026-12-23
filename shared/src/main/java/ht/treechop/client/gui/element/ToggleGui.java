@@ -29,13 +29,13 @@ public class ToggleGui extends NestedGui {
     }
 
     @Override
-    protected void extractWidgetRenderState(GuiGraphicsExtractor gui, int mouseX, int mouseY, float partialTicks) {
+    protected void extractWidgetRenderState(GuiGraphicsExtractor gui) {
         widget.setX(getBox().getLeft());
         widget.setY(getBox().getTop());
-        widget.extractRenderState(gui, mouseX, mouseY, partialTicks);
+        widget.extractRenderState(gui);
 
-        if (widget.isHoveredOrFocused()) {
-            GUIUtil.showTooltip(mouseX, mouseY, tooltipSupplier.get());
+        if (widget.isHighlighted()) {
+            GUIUtil.showTooltip(gui.mouseX(), gui.mouseY(), tooltipSupplier.get());
         }
     }
 
