@@ -111,7 +111,7 @@ public interface TreeChopAPI {
      * Fires a tree detection event.
      * @param level
      * @param pos
-     * @return Always returns a {@link TreeData}, but it may be empty if {@code pos} is not part of a tree. Use {@link TreeData#isAProperTree(boolean)} to check whether it is a valid tree (e.g., connected to leaves) according to the {@code treechop-common.toml} configuration.
+     * @return Always returns a {@link TreeData}, but it may be empty if {@code pos} is not part of a tree. Use {@link TreeData#isAProperTree(boolean)} to check whether it is a valid tree (e.g., connected to leaves) according to the {@code treechop-local.toml} configuration.
      */
     TreeData getTree(Level level, BlockPos pos);
 

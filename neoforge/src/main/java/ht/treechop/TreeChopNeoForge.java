@@ -4,6 +4,7 @@ import ht.treechop.api.TreeChopAPI;
 import ht.treechop.client.NeoForgeClientProxy;
 import ht.treechop.common.NeoForgePlatform;
 import ht.treechop.common.config.ConfigHandler;
+import ht.treechop.common.config.ConfigMigration;
 import ht.treechop.common.NeoForgeRegistry;
 import net.minecraft.core.registries.Registries;
 import net.neoforged.api.distmarker.Dist;
@@ -14,6 +15,7 @@ import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.event.config.ModConfigEvent;
 import net.neoforged.fml.event.lifecycle.InterModProcessEvent;
 import net.neoforged.fml.loading.FMLEnvironment;
+import net.neoforged.fml.loading.FMLPaths;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.TagsUpdatedEvent;
 import net.neoforged.neoforge.registries.RegisterEvent;
@@ -28,7 +30,8 @@ public class TreeChopNeoForge extends TreeChop {
         platform = new NeoForgePlatform();
         api = new TreeChopNeoForgeAPI(TreeChop.MOD_ID);
 
-        container.registerConfig(ModConfig.Type.LOCAL, ConfigHandler.COMMON_SPEC);
+        ConfigMigration.migrateLegacyCommonConfig(FMLPaths.CONFIGDIR.get());
+        container.registerConfig(ModConfig.Type.LOCAL, ConfigHandler.COMMON_SPEC, ConfigMigration.LOCAL_FILE_NAME);
         container.registerConfig(ModConfig.Type.CLIENT, ConfigHandler.CLIENT_SPEC);
 
         NeoForgeRegistry.Blocks.REGISTRY.register(modBus);

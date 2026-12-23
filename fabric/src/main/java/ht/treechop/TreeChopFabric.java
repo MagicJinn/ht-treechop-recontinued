@@ -6,6 +6,7 @@ import fuzs.forgeconfigapiport.fabric.fml.config.ModConfig;
 import ht.treechop.api.ITreeChopAPIProvider;
 import ht.treechop.common.FabricCommon;
 import ht.treechop.common.config.ConfigHandler;
+import ht.treechop.common.config.ConfigMigration;
 import ht.treechop.common.loot.CountBlockChopsLootItemCondition;
 import ht.treechop.common.loot.TreeFelledLootItemCondition;
 import ht.treechop.common.network.ClientRequestSettingsPacket;
@@ -42,8 +43,9 @@ public class TreeChopFabric extends TreeChop implements ModInitializer {
         ServerLifecycleEvents.SERVER_STARTED.register(server -> AxeAccessor.warmFrom(server.overworld()));
 
         // Config
+        ConfigMigration.migrateLegacyCommonConfig(FabricLoader.getInstance().getConfigDir());
         ModConfigEvents.reloading(TreeChop.MOD_ID).register(TreeChopFabric::onReload);
-        ConfigRegistry.INSTANCE.register(TreeChop.MOD_ID, ModConfig.Type.LOCAL, ConfigHandler.COMMON_SPEC);
+        ConfigRegistry.INSTANCE.register(TreeChop.MOD_ID, ModConfig.Type.LOCAL, ConfigHandler.COMMON_SPEC, ConfigMigration.LOCAL_FILE_NAME);
         ConfigRegistry.INSTANCE.register(TreeChop.MOD_ID, ModConfig.Type.CLIENT, ConfigHandler.CLIENT_SPEC);
 
         Registry.register(BuiltInRegistries.BLOCK, FabricModBlocks.CHOPPED_LOG_KEY, FabricModBlocks.CHOPPED_LOG);
