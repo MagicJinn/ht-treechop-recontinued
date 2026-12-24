@@ -1,7 +1,6 @@
 package ht.treechop.server.commands;
 
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import ht.treechop.TreeChopException;
@@ -9,6 +8,7 @@ import ht.treechop.common.chop.ChopUtil;
 import ht.treechop.common.util.LevelUtil;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.arguments.IntegerArgument;
 import net.minecraft.server.permissions.PermissionCheck;
 import net.minecraft.server.permissions.Permissions;
 import net.minecraft.commands.arguments.coordinates.BlockPosArgument;
@@ -23,7 +23,7 @@ public class ServerCommands {
 
         builder.then(Commands.literal("chop")
                 .then(Commands.argument("chopPos", BlockPosArgument.blockPos())
-                        .then(Commands.argument("chopCount", IntegerArgumentType.integer(0))
+                        .then(Commands.argument("chopCount", IntegerArgument.integer(0))
                                 .executes(ServerCommands::chop))));
 
         builder.then(Commands.literal("fell")
