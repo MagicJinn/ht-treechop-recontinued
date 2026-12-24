@@ -5,6 +5,7 @@ import fuzs.forgeconfigapiport.fabric.api.v6.ModConfigEvents;
 import fuzs.forgeconfigapiport.fabric.fml.config.ModConfig;
 import ht.treechop.api.ITreeChopAPIProvider;
 import ht.treechop.common.FabricCommon;
+import ht.treechop.common.config.ConfigFiles;
 import ht.treechop.common.config.ConfigHandler;
 import ht.treechop.common.loot.CountBlockChopsLootItemCondition;
 import ht.treechop.common.loot.TreeFelledLootItemCondition;
@@ -43,6 +44,7 @@ public class TreeChopFabric extends TreeChop implements ModInitializer {
 
         // Config
         ModConfigEvents.reloading(TreeChop.MOD_ID).register(TreeChopFabric::onReload);
+        ConfigFiles.migrateLegacyCommon(FabricLoader.getInstance().getConfigDir());
         ConfigRegistry.INSTANCE.register(TreeChop.MOD_ID, ModConfig.Type.LOCAL, ConfigHandler.COMMON_SPEC);
         ConfigRegistry.INSTANCE.register(TreeChop.MOD_ID, ModConfig.Type.CLIENT, ConfigHandler.CLIENT_SPEC);
 

@@ -100,7 +100,7 @@ public class NeoForgeChoppedLogBlock extends ChoppedLogBlock {
 
     @Override
     public Optional<ResourceKey<BlockSoundSet>> getSounds(BlockState state, LevelReader level, BlockPos pos, @Nullable Entity entity) {
-        return getImitatedBlockState(level, pos).getSounds();
+        return getImitatedBlockState(level, pos).getSoundsKey(level, pos, entity);
     }
 
     @Override

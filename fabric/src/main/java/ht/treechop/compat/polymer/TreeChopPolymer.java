@@ -18,7 +18,6 @@ import ht.treechop.common.loot.CountBlockChopsLootItemCondition;
 import ht.treechop.common.loot.TreeFelledLootItemCondition;
 import ht.treechop.common.registry.FabricModBlocks;
 import ht.treechop.server.FabricServer;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.networking.v1.context.PacketContext;
 import net.minecraft.core.BlockPos;
@@ -27,7 +26,6 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.network.protocol.game.ClientboundLevelParticlesPacket;
 import net.minecraft.network.protocol.game.ClientboundSoundPacket;
 import net.minecraft.network.protocol.game.ServerboundPlayerActionPacket;
@@ -39,10 +37,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.block.sounds.BlockSoundSet;
-
-import java.util.Optional;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
@@ -95,8 +90,9 @@ public final class TreeChopPolymer {
             TreeChop.LOGGER.warn("No empty waterlogged Polymer state!");
         }
 
-        // Empty LEAVES pool starts at azalea (SoundType.AZALEA_LEAVES). Mute stand-in
-        // hit/break so client prediction is silent. Send wood hits instead.
+        // Empty LEAVES pool starts at azalea. Mute the stand-in block sound set so
+        // client prediction is silent (including with Polymer AutoHost setup_early).
+        // Send wood hits instead.
         muteStandInSounds(emptyLeaves);
         if (emptyWaterlogged != null && emptyWaterlogged != emptyLeaves)
             muteStandInSounds(emptyWaterlogged);
@@ -257,22 +253,7 @@ public final class TreeChopPolymer {
         if (standIn == null)
             return;
 
-        Optional<ResourceKey<BlockSoundSet>> soundKey = standIn.getSounds();
-        if (soundKey.isEmpty())
-            return;
-
-        ResourceKey<BlockSoundSet> key = soundKey.get();
-        ServerLifecycleEvents.SERVER_STARTED.register(server -> {
-            try {
-                muteBlockSoundSet(server.registryAccess().lookupOrThrow(Registries.BLOCK_SOUND_SET).getOrThrow(key).value());
-            } catch (Exception ignored) {
-            }
-        });
-    }
-
-    private static void muteBlockSoundSet(BlockSoundSet soundSet) {
-        soundSet.hitSound().ifPresent(hit -> SoundPatcher.convertIntoServerSound(hit.value()));
-        soundSet.breakSound().ifPresent(br -> SoundPatcher.convertIntoServerSound(br.value()));
+        standIn.getSounds().ifPresent(SoundPatcher::forceBlockSoundSetIntoServerSounds);
     }
 
     public static BlockState emptyStandIn(boolean waterlogged) {

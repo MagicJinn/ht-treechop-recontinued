@@ -68,7 +68,7 @@ public class TreeDetectorBuilder {
     }
 
     /**
-     * @param maxLeavesDistance the maximum shortest-path distance that leaves can be from the tree trunk. If unspecified, use what's in the treechop-common config.
+     * @param maxLeavesDistance the maximum shortest-path distance that leaves can be from the tree trunk. If unspecified, use what's in the treechop-local config.
      */
     public TreeDetectorBuilder maxLeavesDistance(int maxLeavesDistance) {
         this.maxLeavesDistance = maxLeavesDistance;

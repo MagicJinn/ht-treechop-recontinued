@@ -78,7 +78,7 @@ Break the block while sneaking, or toggle off chopping (`n`).
 
 ### 6. I was chopping something and the game crashed
 
-Probably the item you used doesn't play nice with TreeChop. Go to `[your minecraft folder]/config/treechop-common.toml` and add the item's registry name to `choppingToolsBlacklist` (or ask the server owner to), and report the conflict if you can.
+Probably the item you used doesn't play nice with TreeChop. Go to `[your minecraft folder]/config/treechop-local.toml` and add the item's registry name to `choppingToolsBlacklist` (or ask the server owner to), and report the conflict if you can.
 
 ### 7. Why can't I chop anymore?
 
@@ -86,15 +86,15 @@ Maybe chopping is turned off; press `n` and toggle "chopping" on. If chopping is
 
 ### 8. Why do some trees leave behind floating leaves when felled?
 
-Either (a) it's a modded tree and its leaves aren't set up properly (tell us which tree), or (b) there are too many leaves. Increase `maxLeavesBlocks` in `treechop-common.toml`.
+Either (a) it's a modded tree and its leaves aren't set up properly (tell us which tree), or (b) there are too many leaves. Increase `maxLeavesBlocks` in `treechop-local.toml`.
 
 ### 9. Why do some trees leave behind floating logs when felled?
 
-Either (a) it's a weirdly shaped modded tree (tell us which), or (b) the tree is too big. Increase `maxTreeBlocks` in `treechop-common.toml`.
+Either (a) it's a weirdly shaped modded tree (tell us which), or (b) the tree is too big. Increase `maxTreeBlocks` in `treechop-local.toml`.
 
 ### 10. How do I disable mushroom and fungus chopping?
 
-In `treechop-common.toml`, change:
+In `treechop-local.toml`, change:
 
 ```toml
 blockTagForDetectingLogs = "treechop:choppables"
@@ -116,7 +116,7 @@ Yes!
 
 ## Configuring chop counting
 
-The number of chops required to fell a tree can depend on the size of the tree (the number of log blocks it contains), and is very configurable. Options below are found in `/[your minecraft folder]/config/treechop-common.toml` after starting Minecraft with TreeChop installed at least once.
+The number of chops required to fell a tree can depend on the size of the tree (the number of log blocks it contains), and is very configurable. Options below are found in `/[your minecraft folder]/config/treechop-local.toml` after starting Minecraft with TreeChop installed at least once.
 
 The `algorithm` used to determine the number of chops can be set to any of the options below, where each comes with its own set of parameters.
 
